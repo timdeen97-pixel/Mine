@@ -16,7 +16,9 @@
 - [x] Removed npm cache configuration that assumed a lockfile.
 - [ ] Generate and commit a verified npm lockfile.
 - [ ] Change CI dependency install to `npm ci` after lockfile verification.
-- [ ] Trigger a fresh GitHub Actions run.
+- [x] Triggered and inspected build run #3; confirmed Android SDK setup failure from obsolete `tools` package.
+- [x] Removed obsolete SDK package request and pinned runner to Ubuntu 24.04.
+- [ ] Verify a fresh build run after the SDK fix.
 - [ ] Fix any remaining build errors from actual logs.
 - [ ] Verify successful APK artifact exists and download it.
 - [ ] Install and launch APK on Android; record device/test result.
