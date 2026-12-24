@@ -1,0 +1,9 @@
+{
+  "appId": "com.deepak.miningmanagement",
+  "appName": "Mining Management",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  }
+}
