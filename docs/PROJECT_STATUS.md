@@ -9,30 +9,26 @@
 ## Current state
 
 - **Active phase:** Phase 1 — Build pipeline stabilization.
-- **Last roadmap commit:** `63b9d9c3440cec2bfb43fed7312889677c918b34`.
-- **Latest known build-workflow correction:** `1a307e70cef839857623ae89279191c956cb9c61`.
-- **Correction:** Removed `cache: npm` from `actions/setup-node` because the repository did not have a package lockfile at the time.
-- **Build result:** Not yet verified. The workflow-run lookup for the corrective commit returned no runs.
+- **Latest SDK workflow fix commit:** `5d06073ffff21b86c44cb2afae810c6dea02f03c`.
+- **Previous failed run:** Run #3, ID `51565713927`, job ID `159371719831`.
+- **Verified root cause:** `android-actions/setup-android@v3` defaulted to installing the obsolete SDK package `tools`; sdkmanager returned `Warning: Failed to find package 'tools'` and exited with code 1.
+- **Fix committed:** Set the SDK action's `packages` input to `platform-tools` and pinned the runner to `ubuntu-24.04` for a stable build environment.
+- **Latest build result:** A workflow run for the SDK-fix commit has not yet appeared in the connected workflow-run lookup. Do not mark the build successful.
 - **APK artifact:** No successful artifact/download has been confirmed.
-- **Production readiness:** Not production-ready. The current frontend remains in demo mode and stores local data. Secure PIN authentication and live Supabase persistence are not connected.
+- **Production readiness:** Not production-ready. Demo mode remains active; secure PIN authentication and live Supabase persistence are not connected.
 
-## Confirmed components
+## Verified successful steps in failed run #3
 
-- Capacitor app ID: `com.deepak.miningmanagement`.
-- Capacitor web directory: `www`.
-- Web preparation script: `scripts/prepare-web.mjs`.
-- GitHub Actions workflow: `.github/workflows/android-debug.yml`.
-- Supabase project is provisioned; secure PIN auth, owner bootstrap and app adapter remain outstanding.
-- Existing `docs/schema.sql` is a legacy baseline and must not be blindly applied to the live Supabase project.
+Checkout, Setup Node, Install dependencies, Prepare web app, Add Android platform, Sync Android and Setup Java all passed. Only Setup Android SDK failed. Build and Upload APK were skipped as a consequence.
 
 ## Next task — do not skip
 
-1. Trigger the Android workflow from GitHub Actions (or a matching source push).
-2. Fetch the actual run, job steps and logs.
-3. If it fails, identify the first failing command and error; patch only the root cause.
+1. Check whether GitHub Actions has started a run for commit `5d06073ffff21b86c44cb2afae810c6dea02f03c`.
+2. Fetch its job steps and full logs.
+3. If it fails, identify the first failing command and patch only its root cause.
 4. Rerun the failed build.
 5. If it succeeds, fetch the artifact and verify APK installation/launch.
-6. Update this file and the feature tracker with the run URL/ID, commit SHA, artifact ID and test evidence.
+6. Record the run URL/ID, commit SHA, artifact ID and device test evidence here and in the tracker.
 
 ## Resume protocol
 
@@ -48,6 +44,6 @@ Before making the next code change:
 
 - No production multi-device sync yet.
 - Demo PIN/role selection is not secure authentication.
-- No proof yet that the Android build completes.
-- No verified production backup/restore process.
+- Android APK build has not yet completed successfully.
+- npm install reported dependency vulnerabilities in the build log; these need a separate dependency audit and safe remediation, not an unreviewed `npm audit fix --force`.
 - Current old schema file and provisioned live schema differ; migration alignment is required before production database changes.
