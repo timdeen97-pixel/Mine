@@ -1,0 +1,1 @@
+(function(){const listeners={};window.App.events={on(name,fn){(listeners[name]??=[]).push(fn);return fn},off(name,fn){listeners[name]=(listeners[name]||[]).filter(x=>x!==fn)},emit(name,data){(listeners[name]||[]).forEach(fn=>{try{fn(data)}catch(e){console.error(name,e);App.ui?.toast("एक फीचर में त्रुटि हुई")}})}}})();
