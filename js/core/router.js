@@ -1,0 +1,1 @@
+(function(){function show(id){document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("#pager-dots button").forEach(x=>x.classList.toggle("is-active",x.dataset.screen===id))}App.router={show}})();
