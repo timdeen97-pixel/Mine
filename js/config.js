@@ -1,0 +1,1 @@
+window.App={config:{supabaseUrl:"",supabasePublishableKey:"",demoMode:true,timezone:"Asia/Kolkata"},features:{},modules:[]};
